@@ -11,7 +11,23 @@ app.set('json replacer', (key, value) => (
   value instanceof Error ? { ...value, name: value.name, message: value.message } : value
 ));
 
-app.use(cors({ origin: process.env.CORS_ORIGIN || 'http://localhost:3000' }));
+const allowedOrigins = [
+  'http://localhost:3000',
+  'http://localhost:5173',
+  process.env.CORS_ORIGIN,
+  'https://my-old-grimoire-1wh3w5876-tromso.vercel.app',
+  'https://my-old-grimoire-two.vercel.app'
+];
+
+app.use(cors({
+  origin: (origin, callback) => {
+    if (!origin || allowedOrigins.includes(origin)) {
+      callback(null, true);
+    } else {
+      callback(new Error('Not allowed by CORS'));
+    }
+  }
+}));
 app.use(express.json());
 app.use('/images', express.static(path.join(__dirname, 'images')));
 app.use('/api/books', bookRoutes);
