@@ -637,10 +637,41 @@
     </div>
   </section>
 
+  <!-- Slide 10: CI/CD & Testing -->
+  <section class="slide">
+    <div class="slide-inner">
+      <p class="eyebrow">10 — CI/CD & Quality</p>
+      <h2 class="title">Automated Testing & Code Quality</h2>
+      <div class="two-col" style="margin-top: 1.4rem;">
+        <div class="col-card now">
+          <h3>GitHub Actions Pipeline</h3>
+          <ul>
+            <li><strong>Lint Frontend</strong>: ESLint on <code class="inline">src/</code></li>
+            <li><strong>Lint Backend</strong>: ESLint on Node.js code</li>
+            <li>Runs on every <code class="inline">dev</code> push &amp; PR</li>
+            <li>Blocks merge if linting fails</li>
+          </ul>
+        </div>
+        <div class="col-card next">
+          <h3>Testing (Ready to Add)</h3>
+          <ul>
+            <li><strong>Framework</strong>: Jest + Supertest</li>
+            <li><strong>Coverage</strong>: Controllers, routes, middleware</li>
+            <li><strong>Mock DB</strong>: Test isolation without prod data</li>
+            <li>Automated on each commit</li>
+          </ul>
+        </div>
+      </div>
+      <p style="font-size: 0.9rem; color: var(--ink-soft); margin-top: 1.4rem;">
+        <strong>Goal:</strong> Catch bugs early, prevent bad code from shipping, keep quality high across team work.
+      </p>
+    </div>
+  </section>
+
   <!-- Slide 11: Deployment -->
   <section class="slide">
     <div class="slide-inner">
-      <p class="eyebrow">10 — Deployment</p>
+      <p class="eyebrow">11 — Deployment</p>
       <h2 class="title">Live on Vercel</h2>
       <p class="subtitle" style="margin-bottom:1.4rem;">Frontend and backend both deployed — integrated and production-ready.</p>
       <div class="two-col">
@@ -670,7 +701,7 @@
   <!-- Slide 12: Project Structure -->
   <section class="slide">
     <div class="slide-inner">
-      <p class="eyebrow">11 — File Organization</p>
+      <p class="eyebrow">12 — File Organization</p>
       <h2 class="title">Repo Layout at a Glance</h2>
       <div class="stack" style="font-size: 0.9rem;">
         <div class="item-row">
@@ -720,7 +751,7 @@
 </div>
 
 <div class="chrome">
-  <span class="counter" id="counter">1 / 13</span>
+  <span class="counter" id="counter">1 / 14</span>
   <div class="dots" id="dots"></div>
   <div class="navbtns">
     <button class="navbtn" id="prevBtn" aria-label="Previous slide">←</button>
