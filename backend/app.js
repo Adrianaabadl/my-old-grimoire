@@ -11,17 +11,13 @@ app.set('json replacer', (key, value) => (
   value instanceof Error ? { ...value, name: value.name, message: value.message } : value
 ));
 
-const allowedOrigins = [
-  'http://localhost:3000',
-  'http://localhost:5173',
-  process.env.CORS_ORIGIN,
-  'https://my-old-grimoire-1wh3w5876-tromso.vercel.app',
-  'https://my-old-grimoire-two.vercel.app'
-];
-
 app.use(cors({
   origin: (origin, callback) => {
-    if (!origin || allowedOrigins.includes(origin)) {
+    const isLocal = origin && origin.includes('localhost');
+    const isVercel = origin && origin.includes('vercel.app');
+    const isAllowed = !origin || isLocal || isVercel;
+
+    if (isAllowed) {
       callback(null, true);
     } else {
       callback(new Error('Not allowed by CORS'));
