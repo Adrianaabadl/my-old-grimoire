@@ -2,7 +2,10 @@ const fs = require('fs');
 const path = require('path');
 const Book = require('../models/Book');
 
-const imageUrlFor = (req, filename) => `${req.protocol}://${req.get('host')}/images/${filename}`;
+const imageUrlFor = (req, filename) => {
+  const baseUrl = process.env.BACKEND_URL || `${req.protocol}://${req.get('host')}`;
+  return `${baseUrl}/images/${filename}`;
+};
 
 const removeImage = (imageUrl) => {
   const filename = imageUrl.split('/images/')[1];
