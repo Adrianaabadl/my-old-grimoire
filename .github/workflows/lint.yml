@@ -7,7 +7,7 @@ on:
     branches: [ main, dev ]
 
 jobs:
-  lint:
+  lint-frontend:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v3
@@ -23,3 +23,21 @@ jobs:
 
       - name: Lint frontend code
         run: npx eslint src --ext .js,.jsx
+
+  lint-backend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '18'
+          cache: 'npm'
+          cache-dependency-path: backend/package-lock.json
+
+      - name: Install backend dependencies
+        run: cd backend && npm ci
+
+      - name: Lint backend code
+        run: cd backend && npx eslint . --ext .js
