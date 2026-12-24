@@ -1,15 +1,29 @@
 const fs = require('fs');
 const path = require('path');
 const Book = require('../models/Book');
+const Image = require('../models/Image');
 
 const imageUrlFor = (req, filename) => {
   const baseUrl = process.env.BACKEND_URL || `${req.protocol}://${req.get('host')}`;
   return `${baseUrl}/images/${filename}`;
 };
 
-const removeImage = (imageUrl) => {
-  const filename = imageUrl.split('/images/')[1];
-  if (filename) fs.unlink(path.join(__dirname, '..', 'images', filename), () => {});
+const saveImage = (file) => Image.create({
+  filename: file.filename,
+  contentType: file.mimetype,
+  data: file.buffer,
+});
+
+// Accepts a filename or a full image URL. Cleanup must never fail the request.
+const removeImage = async (image) => {
+  const filename = path.basename(image);
+  // Images uploaded before the move to MongoDB are still on the local disk.
+  fs.unlink(path.join(__dirname, '..', 'images', filename), () => {});
+  try {
+    await Image.deleteOne({ filename });
+  } catch (error) {
+    console.error('Image cleanup failed:', error.message);
+  }
 };
 
 const average = (ratings) => {
@@ -58,10 +72,12 @@ exports.createBook = async (req, res) => {
       ratings: initial,
       averageRating: average(initial),
     });
+    await book.validate();
+    await saveImage(req.file);
     await book.save();
     res.status(201).json({ message: 'Book saved' });
   } catch (error) {
-    if (req.file) removeImage(req.file.filename);
+    if (req.file) await removeImage(req.file.filename);
     res.status(400).json({ error });
   }
 };
@@ -76,12 +92,15 @@ exports.updateBook = async (req, res) => {
     const body = req.file ? JSON.parse(req.body.book) : req.body;
     const { title, author, year, genre } = body;
     const update = { title, author, year, genre };
-    if (req.file) update.imageUrl = imageUrlFor(req, req.file.filename);
+    if (req.file) {
+      await saveImage(req.file);
+      update.imageUrl = imageUrlFor(req, req.file.filename);
+    }
     await Book.updateOne({ _id: req.params.id }, update, { runValidators: true });
-    if (req.file) removeImage(book.imageUrl);
+    if (req.file) await removeImage(book.imageUrl);
     return res.status(200).json({ message: 'Book updated' });
   } catch (error) {
-    if (req.file) removeImage(req.file.filename);
+    if (req.file) await removeImage(req.file.filename);
     return res.status(400).json({ error });
   }
 };
@@ -94,7 +113,7 @@ exports.deleteBook = async (req, res) => {
       return res.status(403).json({ error: new Error('403: unauthorized request') });
     }
     await Book.deleteOne({ _id: req.params.id });
-    removeImage(book.imageUrl);
+    await removeImage(book.imageUrl);
     return res.status(200).json({ message: 'Book deleted' });
   } catch (error) {
     return res.status(400).json({ error });
