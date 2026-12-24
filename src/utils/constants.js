@@ -1,5 +1,5 @@
 const API_URL = process.env.NODE_ENV === 'production'
-  ? 'https://backend-ncli178f3-tromso.vercel.app'
+  ? 'https://backend-iota-tan-suqztosn93.vercel.app'
   : 'http://localhost:4000';
 export const API_ROUTES = {
   SIGN_UP: `${API_URL}/api/auth/signup`,

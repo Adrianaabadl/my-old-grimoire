@@ -3,6 +3,7 @@ const cors = require('cors');
 const path = require('path');
 const bookRoutes = require('./routes/book');
 const userRoutes = require('./routes/user');
+const imageCtrl = require('./controllers/image');
 
 const app = express();
 
@@ -26,6 +27,7 @@ app.use(cors({
 }));
 app.use(express.json());
 app.use('/images', express.static(path.join(__dirname, 'images')));
+app.get('/images/:filename', imageCtrl.getImage);
 app.use('/api/books', bookRoutes);
 app.use('/api/auth', userRoutes);
 
