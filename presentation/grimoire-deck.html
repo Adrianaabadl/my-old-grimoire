@@ -362,7 +362,42 @@
   }
   .brandmark span { color: var(--accent); }
 
+  /* Execution flow: 1 → 2 → 3, down, then 4 → 5 → 6 right to left */
+  .flow {
+    display: grid;
+    grid-template-columns: 1fr 2.4rem 1fr 2.4rem 1fr;
+    grid-template-rows: auto 2.4rem auto;
+  }
+  .flow-1 { grid-area: 1 / 1; }
+  .arrow-1 { grid-area: 1 / 2; }
+  .flow-2 { grid-area: 1 / 3; }
+  .arrow-2 { grid-area: 1 / 4; }
+  .flow-3 { grid-area: 1 / 5; }
+  .arrow-3 { grid-area: 2 / 5; }
+  .flow-4 { grid-area: 3 / 5; }
+  .arrow-4 { grid-area: 3 / 4; }
+  .flow-5 { grid-area: 3 / 3; }
+  .arrow-5 { grid-area: 3 / 2; }
+  .flow-6 { grid-area: 3 / 1; }
+  .flow-arrow {
+    place-self: center;
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-size: 1.5rem;
+    line-height: 1;
+  }
+  .flow-num {
+    font-family: var(--font-mono);
+    font-weight: 500;
+    color: var(--ink-soft);
+    margin-right: 0.5em;
+  }
+
   @media (max-width: 720px) {
+    .flow { grid-template-columns: 1fr; grid-template-rows: none; gap: 0.4rem; }
+    .flow > * { grid-area: auto; }
+    .arrow-1, .arrow-2 { transform: rotate(90deg); }
+    .arrow-4, .arrow-5 { transform: rotate(-90deg); }
     .two-col { grid-template-columns: 1fr; }
     .three-col { grid-template-columns: 1fr; }
     .item-row { grid-template-columns: 1fr; gap: 0.3rem; }
@@ -412,32 +447,35 @@
       <p class="eyebrow">02 — Architecture</p>
       <h2 class="title">MVC Pattern for Backend Organization</h2>
       <p class="subtitle" style="margin-bottom:1.4rem;">Separation of concerns: Models handle data, Controllers handle logic, Routes handle requests.</p>
-      <div class="three-col">
-        <div class="small-card">
-          <h4>Models</h4>
-          <p>Define MongoDB schemas for <code class="inline">User</code> and <code class="inline">Book</code>. Each schema declares fields, types, validations, and defaults.</p>
-        </div>
-        <div class="small-card">
-          <h4>Controllers</h4>
-          <p>Business logic: validation, database operations, error handling. Called by routes, returns JSON responses.</p>
-        </div>
-        <div class="small-card">
-          <h4>Routes</h4>
-          <p>Define API endpoints. Apply auth middleware where needed, link to controller functions.</p>
-        </div>
-      </div>
-      <div class="three-col" style="margin-top: 1.2rem;">
-        <div class="small-card">
-          <h4>Middleware</h4>
-          <p>Auth (JWT), Multer (image upload), CORS. Chain them on specific routes.</p>
-        </div>
-        <div class="small-card">
-          <h4>Server Entry</h4>
+      <div class="flow">
+        <div class="small-card flow-1">
+          <h4><span class="flow-num">1</span>Server Entry</h4>
           <p><code class="inline">server.js</code> loads env vars, connects MongoDB, starts Express on a port.</p>
         </div>
-        <div class="small-card">
-          <h4>App Setup</h4>
+        <span class="flow-arrow arrow-1" aria-hidden="true">→</span>
+        <div class="small-card flow-2">
+          <h4><span class="flow-num">2</span>App Setup</h4>
           <p><code class="inline">app.js</code> initializes Express, applies global middleware, registers route handlers.</p>
+        </div>
+        <span class="flow-arrow arrow-2" aria-hidden="true">→</span>
+        <div class="small-card flow-3">
+          <h4><span class="flow-num">3</span>Routes</h4>
+          <p>Define API endpoints. Apply auth middleware where needed, link to controller functions.</p>
+        </div>
+        <span class="flow-arrow arrow-3" aria-hidden="true">↓</span>
+        <div class="small-card flow-4">
+          <h4><span class="flow-num">4</span>Middleware</h4>
+          <p>Auth (JWT), Multer (image upload), CORS. Chain them on specific routes.</p>
+        </div>
+        <span class="flow-arrow arrow-4" aria-hidden="true">←</span>
+        <div class="small-card flow-5">
+          <h4><span class="flow-num">5</span>Controllers</h4>
+          <p>Business logic: validation, database operations, error handling. Called by routes, returns JSON responses.</p>
+        </div>
+        <span class="flow-arrow arrow-5" aria-hidden="true">←</span>
+        <div class="small-card flow-6">
+          <h4><span class="flow-num">6</span>Models</h4>
+          <p>Define MongoDB schemas for <code class="inline">User</code>, <code class="inline">Book</code> and <code class="inline">Image</code>. Each schema declares fields, types, validations, and defaults.</p>
         </div>
       </div>
     </div>
@@ -465,15 +503,14 @@
   <section class="slide">
     <div class="slide-inner">
       <p class="eyebrow">04 — Data Models</p>
-      <h2 class="title">User and Book Schemas</h2>
-      <div class="two-col">
+      <h2 class="title">User, Book and Image Schemas</h2>
+      <div class="three-col">
         <div class="col-card now">
           <h3>User Model</h3>
           <ul>
             <li><strong>email</strong>: String (unique, required)</li>
             <li><strong>password</strong>: String (hashed, required)</li>
-            <li>Validated by mongoose-unique-validator plugin</li>
-            <li>Prevents duplicate accounts</li>
+            <li>Unique index in MongoDB prevents duplicate accounts</li>
           </ul>
         </div>
         <div class="col-card next">
@@ -482,9 +519,18 @@
             <li><strong>userId</strong>: Reference to book creator</li>
             <li><strong>title, author, genre</strong>: Book metadata</li>
             <li><strong>year</strong>: Publication year</li>
-            <li><strong>imageUrl</strong>: Path to uploaded cover</li>
+            <li><strong>imageUrl</strong>: URL of the cover, served from Image</li>
             <li><strong>ratings</strong>: Array of {userId, grade}</li>
             <li><strong>averageRating</strong>: Computed field (0-5)</li>
+          </ul>
+        </div>
+        <div class="col-card now">
+          <h3>Image Model</h3>
+          <ul>
+            <li><strong>filename</strong>: String (unique, required)</li>
+            <li><strong>contentType</strong>: MIME type (jpg, png, webp)</li>
+            <li><strong>data</strong>: Buffer with the image bytes</li>
+            <li>Stored in MongoDB because Vercel's filesystem is read-only</li>
           </ul>
         </div>
       </div>
@@ -534,11 +580,11 @@
         </div>
         <div class="item-row">
           <span class="item-name">Multer</span>
-          <span class="item-desc">Intercepts file uploads, saves to <code class="inline">/backend/images</code>, exposes filename to controller.</span>
+          <span class="item-desc">Keeps the upload in memory (max 4 MB; jpg, png, webp). The controller saves it to MongoDB.</span>
         </div>
         <div class="item-row">
-          <span class="item-name">Static Files</span>
-          <span class="item-desc"><code class="inline">express.static('/images')</code> — serve uploaded book covers via HTTP.</span>
+          <span class="item-name">Image Route</span>
+          <span class="item-desc"><code class="inline">GET /images/:filename</code> — reads the cover from MongoDB, with a 1-year browser cache.</span>
         </div>
         <div class="item-row">
           <span class="item-name">Error Handler</span>
@@ -559,7 +605,7 @@
           <ul>
             <li><strong>Password hashing</strong>: bcrypt with salt rounds</li>
             <li><strong>JWT tokens</strong>: Stateless, signed with secret</li>
-            <li><strong>Unique emails</strong>: Mongoose plugin enforces uniqueness</li>
+            <li><strong>Unique emails</strong>: Enforced by a MongoDB unique index</li>
             <li>No duplicate accounts possible</li>
           </ul>
         </div>
@@ -718,11 +764,11 @@
         </div>
         <div class="item-row">
           <span class="item-name">/models</span>
-          <span class="item-desc">Mongoose schemas: User.js, Book.js</span>
+          <span class="item-desc">Mongoose schemas: User.js, Book.js, Image.js</span>
         </div>
         <div class="item-row">
           <span class="item-name">/controllers</span>
-          <span class="item-desc">Business logic: user.js (auth), book.js (CRUD + ratings)</span>
+          <span class="item-desc">Business logic: user.js (auth), book.js (CRUD + ratings), image.js (serves covers)</span>
         </div>
         <div class="item-row">
           <span class="item-name">/routes</span>
@@ -734,7 +780,7 @@
         </div>
         <div class="item-row">
           <span class="item-name">/images</span>
-          <span class="item-desc">Uploaded book covers (created at runtime)</span>
+          <span class="item-desc">Older local covers only; new uploads go to MongoDB</span>
         </div>
       </div>
     </div>
