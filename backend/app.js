@@ -23,7 +23,7 @@ app.use(cors({
     } else {
       callback(new Error('Not allowed by CORS'));
     }
-  }
+  },
 }));
 app.use(express.json());
 app.use('/images', express.static(path.join(__dirname, 'images')));

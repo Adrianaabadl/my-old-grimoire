@@ -3,7 +3,14 @@
 ## Setup
 
 1. `npm install`
-2. Copy `.env.example` to `.env` and fill in `MONGO_URI` and `JWT_SECRET`.
+2. Create `backend/.env` (never commit it):
+
+   ```bash
+   MONGO_URI=<your MongoDB Atlas connection string>
+   MONGO_DB_NAME=test
+   JWT_SECRET=<a long random string>
+   ```
+
 3. `npm run dev` (or `npm start`)
 
 The API runs on `http://localhost:4000`.
@@ -17,11 +24,15 @@ The API runs on `http://localhost:4000`.
 - multer: image uploads
 - cors: front-end access (port 3000)
 - dotenv: environment variables
-- mongoose-unique-validator: unique email
 
 ## Dev Dependencies
 
 - nodemon: auto-restart on changes
+- eslint, eslint-config-airbnb-base, eslint-plugin-import: code style
+
+## Lint
+
+`npx eslint . --ext .js` (add `--fix` to fix style errors automatically). GitHub Actions runs it on every push to `dev` and on pull requests.
 
 
 ## Mongo Atlas
@@ -107,6 +118,9 @@ https://github.com/getify/you-dont-know-js
 
 | Method + Path | Final URL | Handler Chain | Access |
 |---|---|---|---|
+| POST /signup | /api/auth/signup | signup | public |
+| POST /login | /api/auth/login | login | public |
+| GET /images/:filename | /images/:filename | getImage | public |
 | GET / | /api/books | getAllBooks | public |
 | GET /bestrating | /api/books/bestrating | getBestRating | public |
 | GET /:id | /api/books/:id | getOneBook | public |

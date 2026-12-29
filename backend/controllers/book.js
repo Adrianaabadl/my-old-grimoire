@@ -61,7 +61,9 @@ exports.getBestRating = async (req, res) => {
 exports.createBook = async (req, res) => {
   try {
     if (!req.file) throw new Error('Image is required');
-    const { _id, userId, ratings, averageRating, ...data } = JSON.parse(req.body.book);
+    const {
+      _id, userId, ratings, averageRating, ...data
+    } = JSON.parse(req.body.book);
     // The frontend sends the creator's own initial grade; keep it only if it is a real one.
     const initial = (ratings || []).filter((r) => r.grade > 0).slice(0, 1)
       .map((r) => ({ userId: req.auth.userId, grade: r.grade }));
@@ -90,8 +92,12 @@ exports.updateBook = async (req, res) => {
       return res.status(403).json({ error: new Error('403: unauthorized request') });
     }
     const body = req.file ? JSON.parse(req.body.book) : req.body;
-    const { title, author, year, genre } = body;
-    const update = { title, author, year, genre };
+    const {
+      title, author, year, genre,
+    } = body;
+    const update = {
+      title, author, year, genre,
+    };
     if (req.file) {
       await saveImage(req.file);
       update.imageUrl = imageUrlFor(req, req.file.filename);

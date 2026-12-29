@@ -420,7 +420,7 @@
         <span class="chip">MongoDB</span>
         <span class="chip">Mongoose</span>
         <span class="chip">JWT Auth</span>
-        <span class="chip">MVC Architecture</span>
+        <span class="chip">Organized Code Structure</span>
       </div>
     </div>
   </section>
@@ -436,7 +436,7 @@
         <div class="item-row"><span class="item-name">Security</span><span class="item-desc">Password hashing with bcrypt, JWT tokens, authorization checks, and unique email validation</span></div>
         <div class="item-row"><span class="item-name">Image Handling</span><span class="item-desc">Image upload, optimization, and secure storage with Multer middleware</span></div>
         <div class="item-row"><span class="item-name">Rating System</span><span class="item-desc">Implement book ratings with average score calculation and prevent duplicate ratings</span></div>
-        <div class="item-row"><span class="item-name">Green Code</span><span class="item-desc">Reduce ecological footprint with efficient database queries and optimized responses</span></div>
+        <div class="item-row"><span class="item-name">Efficient Data</span><span class="item-desc">Limit query results, cache images, and restrict upload size</span></div>
       </div>
     </div>
   </section>
@@ -445,7 +445,7 @@
   <section class="slide">
     <div class="slide-inner">
       <p class="eyebrow">02 — Architecture</p>
-      <h2 class="title">MVC Pattern for Backend Organization</h2>
+      <h2 class="title">Backend Code Organization</h2>
       <p class="subtitle" style="margin-bottom:1.4rem;">Separation of concerns: Models handle data, Controllers handle logic, Routes handle requests.</p>
       <div class="flow">
         <div class="small-card flow-1">
@@ -643,7 +643,7 @@
         </div>
         <div class="item-row">
           <span class="item-name">Production DB</span>
-          <span class="item-desc">Vercel uses separate <code class="inline">.env.production</code> with PROD MongoDB URI and secrets.</span>
+          <span class="item-desc">Environment variables are set in the Vercel project settings, not in a file.</span>
         </div>
         <div class="item-row">
           <span class="item-name">Setup</span>
@@ -653,31 +653,31 @@
     </div>
   </section>
 
-  <!-- Slide 10: Green Code Practices -->
+  <!-- Slide 10: Efficient Data Handling -->
   <section class="slide">
     <div class="slide-inner">
-      <p class="eyebrow">09 — Green Code</p>
-      <h2 class="title">Reducing Ecological Footprint</h2>
+      <p class="eyebrow">09 — Efficiency</p>
+      <h2 class="title">Efficient Data Handling</h2>
       <div class="stack">
         <div class="item-row">
-          <span class="item-name">Efficient Queries</span>
-          <span class="item-desc">Only fetch fields needed; avoid N+1 queries. Use projections in Mongoose.</span>
+          <span class="item-name">Limited Queries</span>
+          <span class="item-desc">Best-rating sorts in MongoDB and returns only the top 3 books.</span>
         </div>
         <div class="item-row">
-          <span class="item-name">Caching</span>
-          <span class="item-desc">Best-rating endpoint filters once, returns top 3 instead of all books.</span>
+          <span class="item-name">Image Caching</span>
+          <span class="item-desc">Browsers keep cover images for one year, avoiding repeated downloads.</span>
         </div>
         <div class="item-row">
-          <span class="item-name">Image Optimization</span>
-          <span class="item-desc">Only store necessary image format; consider compression before upload.</span>
+          <span class="item-name">Upload Limits</span>
+          <span class="item-desc">Only jpg, png and webp files, up to 4 MB.</span>
         </div>
         <div class="item-row">
-          <span class="item-name">Minimal Response</span>
-          <span class="item-desc">Return only fields the frontend needs. Avoid bloated payloads.</span>
+          <span class="item-name">Image Cleanup</span>
+          <span class="item-desc">Old images are deleted when a book is deleted or its cover is replaced.</span>
         </div>
         <div class="item-row">
-          <span class="item-name">Error Efficiency</span>
-          <span class="item-desc">Fail fast: validate input before database calls. Reduce unnecessary work.</span>
+          <span class="item-name">Early Validation</span>
+          <span class="item-desc">Invalid ratings are rejected before any database call.</span>
         </div>
       </div>
     </div>
